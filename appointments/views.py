@@ -158,7 +158,7 @@ def admin_bookings(request):
 @permission_classes([IsAdminUser])
 def daily_queue(request):
     date = request.query_params.get("date", timezone.localdate())
-    queryset = Booking.objects.filter(slot__date=date).select_related("customer", "service").order_by("queue_number")
+    queryset = Booking.objects.filter(slot__date=date).select_related("customer", "service", "slot").order_by("queue_number")
     return paginate(request, queryset, AdminBookingSerializer)
 
 
